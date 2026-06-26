@@ -1,0 +1,64 @@
+Qué es self en Python (Métodos de instancias)
+Josuhe Uh
+https://www.youtube.com/watch?v=TvoeenNGzUc
+
+
+def metodo_1(): # creamos el método
+	print('Soy el método 1')
+
+metodo_1() # invocamos el método
+
+class MiClase:
+	def metodo_2(): # NO Inlcuimos el self
+		print('soy el método 2')
+
+objeto = MiClase() # Inicializamos/instanciamos la clase
+objeto.metodo_2() # Ejecutamos y vamos a ver el error TypeError:
+
+Traceback (most recent call last):
+  File "<pyshell#15>", line 1, in <module>
+    objeto.metodo_2()
+TypeError: MiClase.metodo_2() takes 0 positional arguments but 1 was given
+
+
+Necesitamos agregar el parámetro self
+se utilizan solamente para métodos dentro de una clase
+todos los métodos dentro de una clase van a exigir que su primer parámetro sea el parámatro self.
+
+En Python, el parámetro self hace referencia a todo el contenido dentro de la clase.
+
+Entonces escribimos correctamente la sentencia:
+class MiClase:
+	def metodo_2(self):
+		print('soy el método 2')
+
+objeto = MiClase()
+objeto.metodo_2()
+#y se imprime el mensaje correctamente
+
+
+Ahora vamos a declarar e invocar una variable dentro de una clase:
+
+class MiClase:
+	variable_1 = 10
+
+	def metodo_2(self):
+		print(variable_1) # no funciona, necesita el self que lo obligue a considerar la variable definida antes dentro de la clase.
+		# para que funcione, debe aparecer el self:
+		print(self.variable_1)
+
+objeto = MiClase()
+objeto.metodo_2()
+
+
+En este caso
+
+class MiClase:
+	variable_1 = 10
+
+	def metodo_2(self):
+		variable_1 = 5
+		print(self.variable_1)
+		print(variable_1)
+
+>>> imprime 10 y 5

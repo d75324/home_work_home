@@ -1,0 +1,38 @@
+>>> class Persona: # clase Persona
+...     def __init__(self, nombre, apellido, edad): # método de la clase persona
+...         self.nombre = nombre
+...         self.apellido = apellido
+...         self.edad = edad
+... # no necesito inicializar!
+... jorge = Persona("Jorge", "Garcia", 26)
+
+>>> class Persona2:
+...     def inicializar(self, nombre, apellido, edad):
+...         self.nombre = nombre
+...         self.apellido = apellido
+...         self.edad = edad
+... # necesito crear el objeto antes
+... jorge = Persona2() # creamos el objeto persona
+... jorge.inicializar("Jorge", "Garcia", 26) # lo inicializamos
+... print(jorge.edad)
+
+
+class Rectangulo():
+	pass
+
+clase Cuadrado():
+	def __init__(self, lado, ancho):
+		return self.lado * self.ancho
+
+
+clase Cubo():
+	def __init__(self, lado, ancho, largo)
+		return self.lado * self.ancho * self.largo
+
+cuadrado = Cuadrado(2,3)
+print(cuadrado)
+
+
+
+
+

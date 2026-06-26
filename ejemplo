@@ -1,0 +1,91 @@
+from django.utils.text import capfirst # Importa la función capfirst
+
+def get_values(instance): 					# Define la función get_values que recibe un parámetro llamado instance
+    for field in instance._meta.fields:
+        name = capfirst(field.verbose_name)
+        value = getattr(instance, field.name)
+        print '%s: %s' % (name, value)
+
+
+# capfirst(texto) pone en mayúscula la primera letra de un string.
+# ejemplo: capfirst("nombre")  # "Nombre"
+
+# instance es una instancia de un modelo de Django, por ejemplo:
+user = User.objects.first()
+get_values(user)
+
+# no es la clase del modelo, sino un objeto concreto guardado (o no) en la base de datos.
+
+for field in instance._meta.fields:
+_meta es un objeto interno de Django que contiene toda la información del modelo
+instance._meta.fields es la lista de campos del modelo
+
+
+Ejemplo de modelo:
+
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    pages = models.IntegerField()
+
+Entonces, 'instance._meta.fields' contiene objetos que representan title, pages & id (Django lo agrega automáticamente)
+Cada field no es el valor, sino la definición del campo.
+
+name = capfirst(field.verbose_name) # field.verbose_name es el nombre legible del campo
+
+Por ejemplo:
+title = models.CharField(verbose_name="título")
+field.verbose_name → "título"
+capfirst(...) → "Título"
+
+Django usa verbose_name para mostrar nombres “humanos” en formularios, admin, etc.
+
+---
+
+value = getattr(instance, field.name)
+Obtiene el valor real del campo en esa instancia.
+field.name → nombre del atributo ("title", "pages", etc.)
+getattr(obj, "title") es lo mismo que obj.title
+
+Ejemplo:
+	book.title
+	# es equivalente a
+	getattr(book, "title")
+
+Esto permite acceder dinámicamente a cualquier campo sin saber su nombre de antemano.
+
+---
+
+print '%s: %s' % (name, value)
+# Esta sintaxis es de Python 2: imprime el nombre del campo y su valor:
+En Python 3 sería: print(f"{name}: {value}")
+
+Ejemplo de salida:
+Id: 1
+Title: Django for Beginners
+Pages: 350
+
+Este código recorre todos los campos de un modelo y muestra sus valores, sin importar qué modelo sea, es decir, no depende de User, Book, Order, etc.
+Funciona con cualquier modelo de Django
+
+¿Cómo se relaciona con los modelos de Django?
+
+Django permite esto gracias a:
+
+1️⃣ El sistema de introspección
+Cada modelo tiene metadatos accesibles con _meta, que describen: Campos, Tipos, Relaciones, Nombres legibles
+
+2️⃣ Todo es un objeto
+Los campos (CharField, IntegerField, etc.) son objetos. Django los guarda y los expone en _meta.fields
+
+3️⃣ Acceso dinámico con getattr
+Permite trabajar con modelos genéricamente, sin conocer su estructura exacta.
+
+¿Para qué se usa este tipo de código?
+
+✔ Logs genéricos
+✔ Debug
+✔ Exportar datos (CSV, JSON, etc.)
+✔ Crear vistas o utilidades reutilizables
+✔ Admins o formularios dinámicos
+
+Ejemplo típico: “Quiero imprimir o exportar cualquier modelo sin escribir código específico para cada uno”.

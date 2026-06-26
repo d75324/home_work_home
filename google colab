@@ -1,0 +1,103 @@
+necesito crear un programa en colab de google que levante desde la PC un archivo txt (serial.txt) con una lista de números de serie con menos de 12 dígitos, por ejemplo:
+
+3456356
+3546245
+8567456
+97747767
+7345867
+537368
+373676
+6878
+6
+46468488
+
+y me permita descargar los mismos seriales pero formados por 12 dígitos, agregando un cero a la izquierda hasta completar 12 digitos.
+Como lo puedo hacer?
+
+
+
+from google.colab import files
+import os
+
+# cargar archivo
+print("Seleccionar el archivo con los serials")
+uploaded = files.upload()
+
+# nombre del archivo
+input_file_name = list(uploaded.keys())[0]
+output_file_name = "seriales_procesados.txt"
+
+# proceso datos
+with open(input_file_name, 'r') as infile, open(output_file_name, 'w') as outfile:
+    for linea in infile:
+        # hay espacios o saltos de linea
+        serial_original = linea.strip()
+        
+        if serial_original: # que no sea una línea vacía
+            # agregamos ceros a la izquierda hasta llegar a 12
+            serial_formateado = serial_original.zfill(12)
+            # escribimos en el nuevo archivo
+            outfile.write(serial_formateado + '\n')
+
+print(f"\nProcesamiento completado. El archivo {output_file_name} se descargará ahora.")
+
+# descarga el archivo
+files.download(output_file_name)
+
+
+
+
+
+# @title Completar Seriales (12 Dígitos) { display-mode: "form" }
+# @markdown Presioná el botón de "Play" a la izquierda para iniciar o reiniciar.
+
+from google.colab import files
+from google.protobuf import symbol_database as _symbol_database
+from IPython.display import clear_output
+import os
+
+def procesar_seriales():
+    # limpiar lo viejo
+    clear_output()
+    
+    try:
+        print("Seleccionar el archivo con los seriales cortos")
+        uploaded = files.upload()
+
+        if not uploaded:
+            print("No se seleccionó ningún archivo. Presioná Play para reintentar.")
+            return
+
+        # identificar el archivo
+        input_file_name = list(uploaded.keys())[0]
+        output_file_name = "seriales_procesados.txt"
+
+        # procesar
+        with open(input_file_name, 'r') as infile, open(output_file_name, 'w') as outfile:
+            contador = 0
+            for linea in infile:
+                serial_original = linea.strip()
+                if serial_original:
+                    serial_formateado = serial_original.zfill(12)
+                    outfile.write(serial_formateado + '\n')
+                    contador += 1
+
+        print(f"¡Perfecto! Se procesaron {contador} seriales.")
+        print(f"Descargando {output_file_name}...")
+
+        # se descargan automáticamente
+        files.download(output_file_name)
+        
+    except Exception as e:
+        print(f"Ocurrió un error inesperado.")
+        print("Sugerencia: Refrescá la página (F5) y presioná Play nuevamente.")
+
+# ejecutar
+procesar_seriales()
+
+
+Eve, fijate si te sirve esto:
+https://colab.research.google.com/drive/1oIv2YW9IJGDq83Zkjo0pZEju7VfHU5XQ?usp=sharing
+
+
+
